@@ -143,10 +143,10 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
     dir: "ltr",
     brand: {
       name: "Kazım Dehghan",
-      firm: "Mizan Hukuk & Danışmanlık",
-      monogram: "M",
+      firm: "I.C.I • International Investment Consultant Lawyer",
+      monogram: "I.C.I",
       location: "İstanbul, Türkiye",
-      role: "Milletlerarası Özel Hukuk Uzmanı & Hukuk Danışmanı",
+      role: "Milletlerarası Özel Hukuk Uzmanı • Mizan Hukuk",
     },
     nav: {
       education: "Eğitim",
@@ -162,7 +162,7 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
     },
     toneSwitcherLabel: "Görünüm",
     hero: {
-      eyebrow: "Mizan Hukuk & Danışmanlık • İstanbul",
+      eyebrow: "I.C.I • International Investment Consultant Lawyer • İstanbul",
       headline:
         "Türkiye ve uluslararası hukuk süreçlerinizde sade, şeffaf ve güvenilir danışmanlık.",
       lead: "İstanbul Üniversitesi Milletlerarası Özel Hukuk yüksek lisans derecesine ve yargı hukuku lisans eğitimine sahip Kazım Dehghan; Türkiye–İran arasında gayrimenkul, göç, aile, uluslararası ticaret ve yatırım hukuku süreçlerinde doğrudan hukuki rehberlik sunar.",
@@ -469,7 +469,7 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
     },
     toneSwitcherLabel: "نمای صفحه",
     hero: {
-      eyebrow: "دفتر حقوقی میزان • استانبول",
+      eyebrow: "I.C.I • دفتر حقوقی میزان • استانبول",
       headline:
         "مشاوره حقوقی شفاف، دقیق و مطمئن در امور حقوقی ترکیه و بین‌الملل.",
       lead: "کاظم دهقان، دانش‌آموخته کارشناسی حقوق قضایی و کارشناسی ارشد حقوق بین‌الملل خصوصی از دانشگاه استانبول؛ ارائه‌دهنده مشاوره و پیگیری حقوقی در زمینه معاملات ملکی، مهاجرت و اقامت، ازدواج و خانواده، تجارت بین‌الملل و سرمایه‌گذاری خارجی در ترکیه.",
@@ -769,7 +769,7 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
     },
     toneSwitcherLabel: "Tone",
     hero: {
-      eyebrow: "Mizan Legal Consultancy • Istanbul",
+      eyebrow: "I.C.I • International Investment Consultant Lawyer • Istanbul",
       headline:
         "Clear, structured legal counsel for cross-border matters in Turkey.",
       lead: "Holding an LL.M. in Private International Law from Istanbul University and a Bachelor's degree in Judicial Law, Kazem Dehghan advises international and Iranian clients in Turkey on real estate transactions, residency, family law, cross-border trade, and foreign investment.",

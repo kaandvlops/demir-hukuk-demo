@@ -28,9 +28,9 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "Kazım Dehghan | Mizan Hukuk & Danışmanlık — دفتر حقوقی میزان",
+  title: "I.C.I — Kazım Dehghan | International Investment Consultant Lawyer",
   description:
-    "İstanbul Üniversitesi Milletlerarası Özel Hukuk Yüksek Lisans mezunu Kazım Dehghan — Türkiye ve İran arasında yabancılar hukuku, gayrimenkul, uluslararası ticaret ve aile hukuku alanlarında hukuki danışmanlık.",
+    "İstanbul Üniversitesi Milletlerarası Özel Hukuk Yüksek Lisans mezunu Kazım Dehghan — I.C.I International Investment Consultant Lawyer & Mizan Hukuk. Türkiye ve İran arasında yatırım, gayrimenkul, göç ve uluslararası ticaret hukuku.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
