@@ -194,29 +194,51 @@ export function MizanSite() {
       </header>
 
       <main>
-        {/* 1. HERO — Generous Mobile & Desktop Breathing Space, Larger Crisp Text */}
-        <section className="border-b border-zinc-200 py-12 sm:py-20">
+        {/* 1. EXECUTIVE INTRODUCTION — Direct, Calm, Informative Partner Profile */}
+        <section className="border-b border-zinc-200 py-10 sm:py-16">
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left: Calm Executive Profile, Direct Explanation & Quick Facts */}
               <div className="space-y-6 lg:col-span-7">
-                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-zinc-600">
-                  {content.hero.eyebrow}
-                </p>
+                <div className="space-y-2 border-b border-zinc-200 pb-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                    {content.hero.eyebrow}
+                  </p>
+                  <h1
+                    className={`text-3xl font-semibold leading-tight text-zinc-950 sm:text-4xl ${headingFont}`}
+                  >
+                    {content.brand.name}
+                  </h1>
+                  <p className="text-base font-medium text-zinc-700 sm:text-lg">
+                    {content.hero.subtitle}
+                  </p>
+                </div>
 
-                <h1
-                  className={`text-[32px] leading-[1.2] tracking-tight text-zinc-950 sm:text-5xl ${headingFont}`}
-                >
-                  {content.hero.headline}
-                </h1>
+                <div className="space-y-4 text-[15px] leading-8 text-zinc-700 sm:text-base sm:leading-8">
+                  {content.hero.paragraphs.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
 
-                <p className="text-base leading-8 text-zinc-700 sm:text-[17px] sm:leading-8">
-                  {content.hero.lead}
-                </p>
+                {/* Structured 2x2 Quick Facts Grid */}
+                <div className="grid grid-cols-1 gap-x-6 gap-y-4 border-y border-zinc-200 py-5 sm:grid-cols-2">
+                  {content.hero.quickFacts.map((fact, idx) => (
+                    <div key={idx} className="space-y-0.5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                        {fact.label}
+                      </p>
+                      <p className="text-[15px] font-medium leading-snug text-zinc-950">
+                        {fact.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
-                <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                {/* Direct Contact Buttons */}
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                   <a
                     href="#iletisim"
-                    className="inline-flex min-h-[48px] items-center justify-center bg-zinc-950 px-7 py-3.5 text-sm font-medium text-white hover:bg-zinc-800 transition-colors sm:text-[15px]"
+                    className="inline-flex min-h-[48px] items-center justify-center bg-zinc-950 px-7 py-3 text-sm font-medium text-white hover:bg-zinc-800 transition-colors sm:text-[15px]"
                   >
                     {content.hero.primaryCta}
                   </a>
@@ -224,7 +246,7 @@ export function MizanSite() {
                     href={CONTACT_DATA.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-zinc-300 bg-white px-6 py-3.5 text-sm font-medium text-zinc-900 hover:border-zinc-950 transition-colors sm:text-[15px]"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-zinc-300 bg-white px-6 py-3 text-sm font-medium text-zinc-900 hover:border-zinc-950 transition-colors sm:text-[15px]"
                   >
                     <MessageCircle className="h-4 w-4" strokeWidth={1.7} />
                     <span dir="ltr">{CONTACT_DATA.trPhoneDisplay}</span>
@@ -232,10 +254,10 @@ export function MizanSite() {
                 </div>
               </div>
 
-              {/* Real Kazım Bey Office Portrait */}
+              {/* Right: Real Kazım Bey Office Portrait */}
               <div className="lg:col-span-5">
                 <figure className="mx-auto max-w-md lg:max-w-none border border-zinc-200 bg-white">
-                  <div className="relative aspect-[4/4.8] w-full overflow-hidden">
+                  <div className="relative aspect-[4/4.7] w-full overflow-hidden">
                     <Image
                       src="/images/kazim-dehghan.jpg"
                       alt={`${content.brand.name} — I.C.I`}
@@ -254,29 +276,6 @@ export function MizanSite() {
                   </figcaption>
                 </figure>
               </div>
-            </div>
-
-            {/* Clean Hairline-Divided 3-Column Credentials Bar */}
-            <div className="mt-12 grid grid-cols-1 border-t border-zinc-200 sm:mt-14 sm:grid-cols-3 sm:divide-x sm:divide-zinc-200">
-              {content.hero.credentials.map((cred, idx) => (
-                <div
-                  key={idx}
-                  className={`py-5 sm:py-6 ${
-                    idx === 0
-                      ? "sm:pe-6"
-                      : idx === 1
-                      ? "border-t border-zinc-200 sm:border-t-0 sm:px-6"
-                      : "border-t border-zinc-200 sm:border-t-0 sm:ps-6"
-                  }`}
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                    {cred.label}
-                  </p>
-                  <p className="mt-1.5 text-[15px] font-medium leading-snug text-zinc-950">
-                    {cred.value}
-                  </p>
-                </div>
-              ))}
             </div>
           </div>
         </section>

@@ -48,11 +48,11 @@ export interface LocalizedContent {
   };
   hero: {
     eyebrow: string;
-    headline: string;
-    lead: string;
+    subtitle: string;
+    paragraphs: string[];
     primaryCta: string;
     whatsappCta: string;
-    credentials: { label: string; value: string }[];
+    quickFacts: { label: string; value: string }[];
     portraitCaptionRole: string;
   };
   educationSection: {
@@ -154,16 +154,19 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
       cta: "Görüşme Al",
     },
     hero: {
-      eyebrow: "Kazım Dehghan • I.C.I Hukuk Danışmanlığı • İstanbul",
-      headline:
-        "Türkiye'de ev alırken, yaşarken veya iş yaparken haklarınızı güvenle koruyun.",
-      lead: "Ben Kazım Dehghan. İstanbul Üniversitesi'nde Milletlerarası Özel Hukuk yüksek lisansı yaptım ve yıllardır Türkiye'de yaşayan, yatırım yapan ya da İran–Türkiye arasında hukuki sorunu olan kişilere birebir danışmanlık veriyorum. Karmaşık hukuk dilini sadeleştirir, imza atmadan önce tüm riskleri açıkça anlatırım.",
+      eyebrow: "I.C.I • Uluslararası Yatırım ve Hukuk Danışmanlığı",
+      subtitle: "Milletlerarası Özel Hukuk Uzmanı & Hukuk Danışmanı",
+      paragraphs: [
+        "İstanbul Üniversitesi Milletlerarası Özel Hukuk yüksek lisans mezunu ve Yargı Hukuku lisans derecesine sahip Kazım Dehghan; Türkiye'de yaşayan, yatırım yapan veya İran–Türkiye arasında hukuki işlemi bulunan kişilere birebir danışmanlık vermektedir.",
+        "Ev ve işyeri alımında tapu–sözleşme kontrolü, oturma izni, uluslararası evlilik ve aile işlemleri, şirket kuruluşu ile ticari uyuşmazlıklarda; karmaşık hukuk dilini sadeleştirerek imza öncesinde tüm riskleri ve haklarınızı açıkça ortaya koyar.",
+      ],
       primaryCta: "Ön Görüşme Planla",
       whatsappCta: "WhatsApp / +90 553 762 26 86",
-      credentials: [
-        { label: "Yüksek Lisans", value: "İstanbul Üniversitesi (Milletlerarası Özel Hukuk)" },
-        { label: "Hukuk Lisansı", value: "Yargı Hukuku — İki Ülke Mevzuatına Hâkimiyet" },
-        { label: "Konuşulan Diller", value: "Türkçe • Farsça • İngilizce" },
+      quickFacts: [
+        { label: "Eğitim", value: "İstanbul Ünv. (Yüksek Lisans) • Yargı Hukuku" },
+        { label: "Başlıca Alanlar", value: "Gayrimenkul, Göç, Aile & Ticaret" },
+        { label: "Hizmet Dilleri", value: "Türkçe, Farsça, İngilizce" },
+        { label: "Görüşme", value: "İstanbul Ofis & Çevrim İçi" },
       ],
       portraitCaptionRole: "Hukuk Danışmanı • İstanbul",
     },
@@ -448,16 +451,19 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
       cta: "درخواست مشاوره",
     },
     hero: {
-      eyebrow: "کاظم دهقان • I.C.I دفتر حقوقی میزان • استانبول",
-      headline:
-        "در خرید ملک، اقامت و کسب‌وکار در ترکیه، با خیال راحت و آگاهانه قدم بردارید.",
-      lead: "من کاظم دهقان هستم؛ دانش‌آموخته کارشناسی حقوق قضایی و کارشناسی ارشد حقوق بین‌الملل خصوصی از دانشگاه استانبول. سال‌هاست مستقیماً در کنار هموطنان و مراجعینی هستم که در ترکیه قصد خرید ملک، اقامت، ازدواج یا تجارت دارند — تا پیش از هر امضا و پرداخت، حقوق و ریسک‌های خود را به زبان ساده بدانند.",
+      eyebrow: "I.C.I • دفتر حقوقی میزان • مشاوره حقوقی و سرمایه‌گذاری",
+      subtitle: "کارشناس ارشد حقوق بین‌الملل خصوصی و مشاور حقوقی در ترکیه",
+      paragraphs: [
+        "کاظم دهقان، دانش‌آموخته کارشناسی حقوق قضایی و کارشناسی ارشد حقوق بین‌الملل خصوصی از دانشگاه استانبول، به‌صورت مستقیم به افراد، خانواده‌ها و سرمایه‌گذارانی که در ترکیه و میان ایران و ترکیه امور حقوقی دارند مشاوره ارائه می‌دهد.",
+        "در خرید ملک و بررسی سند و قرارداد، امور اقامت و کار، ثبت ازدواج بین‌المللی و خانواده، ثبت شرکت و اختلافات تجاری؛ پیش از هر امضا و پرداخت، قوانین و ریسک‌ها را به زبان ساده و شفاف بررسی و همراهی می‌کند.",
+      ],
       primaryCta: "هماهنگی مشاوره",
       whatsappCta: "واتساپ / 2686 762 553 90+",
-      credentials: [
-        { label: "کارشناسی ارشد", value: "دانشگاه استانبول (حقوق بین‌الملل خصوصی)" },
-        { label: "کارشناسی حقوق", value: "حقوق قضایی — آشنایی با قوانین ایران و ترکیه" },
-        { label: "زبان‌های گفتگو", value: "فارسی • ترکی استانبولی • انگلیسی" },
+      quickFacts: [
+        { label: "تحصیلات", value: "دانشگاه استانبول (ارشد) • حقوق قضایی" },
+        { label: "حوزه‌های اصلی", value: "ملک، اقامت، خانواده و تجارت" },
+        { label: "زبان‌های کاری", value: "فارسی، ترکی استانبولی، انگلیسی" },
+        { label: "نحوه مشاوره", value: "حضوری در استانبول و آنلاین" },
       ],
       portraitCaptionRole: "مشاور حقوقی • استانبول",
     },
@@ -742,16 +748,19 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
       cta: "Book a Call",
     },
     hero: {
-      eyebrow: "Kazem Dehghan • I.C.I Legal Consultancy • Istanbul",
-      headline:
-        "Clear, honest legal guidance for living, buying property, or doing business in Turkey.",
-      lead: "I am Kazem Dehghan. I hold a Master's degree in Private International Law from Istanbul University and work directly with individuals, families, and investors between Turkey and Iran. I explain your options in plain language so you know every risk before you sign or pay.",
+      eyebrow: "I.C.I • International Investment & Legal Consultancy",
+      subtitle: "Private International Law Specialist & Legal Consultant",
+      paragraphs: [
+        "Holding a Master's degree in Private International Law from Istanbul University and a Bachelor's degree in Judicial Law, Kazem Dehghan advises individuals, families, and investors handling legal matters in Turkey and between Turkey and Iran.",
+        "Covering property contract and title checks, residency permits, international marriage and family filings, company formation, and commercial disputes—he explains every legal requirement and risk clearly before you sign or transfer funds.",
+      ],
       primaryCta: "Schedule a Consultation",
       whatsappCta: "WhatsApp / +90 553 762 26 86",
-      credentials: [
-        { label: "Master's Degree", value: "Istanbul University (Private International Law)" },
-        { label: "Law Degree", value: "Judicial Law — Turkish & Iranian Legal Systems" },
-        { label: "Languages", value: "Turkish • Persian • English" },
+      quickFacts: [
+        { label: "Education", value: "Istanbul University (LL.M.) • Judicial Law" },
+        { label: "Focus Areas", value: "Real Estate, Residency, Family & Trade" },
+        { label: "Languages", value: "Turkish, Persian, English" },
+        { label: "Consultations", value: "Istanbul Office & Online" },
       ],
       portraitCaptionRole: "Legal Consultant • Istanbul",
     },
