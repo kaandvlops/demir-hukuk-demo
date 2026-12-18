@@ -105,13 +105,13 @@ export function MizanSite() {
     >
       {/* PURE WHITE, SPACIOUS HEADER — ZERO TRUNCATION ON MOBILE OR DESKTOP */}
       <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <a href="#" className="flex items-center gap-3 shrink-0">
-            <IciLogoMark className="h-9 w-9 text-zinc-950" />
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-4 px-4 py-3.5 sm:px-8">
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <IciLogoMark className="h-8 w-8 sm:h-9 sm:w-9 text-zinc-950" />
             <span className="hidden sm:block h-6 w-px bg-zinc-200" />
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="text-xs font-bold tracking-[0.14em] text-zinc-950">
+                <span className="hidden sm:inline text-xs font-bold tracking-[0.14em] text-zinc-950">
                   I.C.I
                 </span>
                 <span
