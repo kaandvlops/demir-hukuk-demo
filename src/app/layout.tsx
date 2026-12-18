@@ -38,16 +38,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Av. Kerem Demir | Demir Hukuk & Danışmanlık — Levent, İstanbul",
   description:
-    "İstanbul Barosu'na kayıtlı Av. Kerem Demir tarafından Levent/Beşiktaş merkezli olarak yürütülen Demir Hukuk & Danışmanlık bürosu; aile, ceza, iş, gayrimenkul, ticaret ve miras hukuku alanlarında bilgilendirici rehberler ve hukuki temsil sunar.",
-  keywords: [
-    "İstanbul Avukat",
-    "Levent Hukuk Bürosu",
-    "Beşiktaş Avukat",
-    "Demir Hukuk Danışmanlık",
-    "Kira Tespit Davası",
-    "İşe İade Davası",
-    "Anlaşmalı Boşanma",
-  ],
+    "İstanbul Üniversitesi Hukuk Fakültesi mezunu Av. Kerem Demir tarafından Levent/Beşiktaş merkezli yürütülen Demir Hukuk & Danışmanlık bürosu; ticaret, gayrimenkul, ceza, iş, aile ve miras hukuku alanlarında temsil ve hukuki danışmanlık sunar.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -56,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="tr"
       className={`${playfair.variable} ${cormorant.variable} ${inter.variable} ${plusJakarta.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen overflow-x-hidden selection:bg-[#C5A059]/25">
+      <body className="min-h-screen overflow-x-hidden selection:bg-zinc-900 selection:text-white">
         {children}
       </body>
     </html>

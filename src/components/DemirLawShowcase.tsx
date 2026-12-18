@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import type { DesignTheme } from "@/types/theme";
 import type { LegalArticle } from "@/data/legalContent";
 import { ClassicLayout } from "@/components/themes/ClassicLayout";
@@ -34,7 +33,7 @@ export function DemirLawShowcase() {
 
   const handleChangeTheme = useCallback((nextTheme: DesignTheme) => {
     setActiveTheme(nextTheme);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
     try {
       const url = new URL(window.location.href);
       url.searchParams.set("tasarim", nextTheme);
@@ -51,47 +50,38 @@ export function DemirLawShowcase() {
       if (el) {
         el.scrollIntoView({ behavior: "smooth" });
       }
-    }, 120);
+    }, 60);
   }, []);
 
   return (
     <>
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTheme}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
-        >
-          {activeTheme === "classic" && (
-            <ClassicLayout
-              onOpenArticle={setActiveArticle}
-              preselectedTopic={preselectedTopic}
-            />
-          )}
-          {activeTheme === "modern" && (
-            <ModernLayout
-              onOpenArticle={setActiveArticle}
-              preselectedTopic={preselectedTopic}
-            />
-          )}
-          {activeTheme === "dark" && (
-            <DarkAuthorityLayout
-              onOpenArticle={setActiveArticle}
-              preselectedTopic={preselectedTopic}
-            />
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {activeTheme === "classic" && (
+        <ClassicLayout
+          onOpenArticle={setActiveArticle}
+          onRequestConsultation={handleRequestConsultation}
+          preselectedTopic={preselectedTopic}
+        />
+      )}
+      {activeTheme === "modern" && (
+        <ModernLayout
+          onOpenArticle={setActiveArticle}
+          onRequestConsultation={handleRequestConsultation}
+          preselectedTopic={preselectedTopic}
+        />
+      )}
+      {activeTheme === "dark" && (
+        <DarkAuthorityLayout
+          onOpenArticle={setActiveArticle}
+          onRequestConsultation={handleRequestConsultation}
+          preselectedTopic={preselectedTopic}
+        />
+      )}
 
-      {/* Persistent Bottom Presentation Demo Switcher */}
       <DemoSwitcher
         activeTheme={activeTheme}
         onChangeTheme={handleChangeTheme}
       />
 
-      {/* Interactive SEO Legal Article Reader Modal */}
       <ArticleModal
         article={activeArticle}
         theme={activeTheme}

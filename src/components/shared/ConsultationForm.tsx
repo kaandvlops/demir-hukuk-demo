@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
   Send,
@@ -85,7 +84,7 @@ export function ConsultationForm({
       const randomCode = Math.floor(1000 + Math.random() * 9000);
       setSubmittedRef(`DH-2026-${randomCode}`);
       setIsSubmitting(false);
-    }, 550);
+    }, 350);
   };
 
   const resetForm = () => {
@@ -98,286 +97,250 @@ export function ConsultationForm({
     setError(null);
   };
 
-  const styles = {
-    classic: {
-      wrapper:
-        "bg-[#F8F6F0] text-[#0F172A] border border-[#C5A059]/40 p-6 sm:p-8 shadow-xl",
-      label: "text-xs font-semibold uppercase tracking-wider text-[#0F172A]/80",
-      input:
-        "w-full bg-white border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#C5A059] focus:outline-none focus:ring-1 focus:ring-[#C5A059] transition-colors",
-      toggleActive:
-        "bg-[#0F172A] text-[#F8F6F0] border-[#0F172A]",
-      toggleIdle:
-        "bg-white text-[#0F172A]/75 border-slate-300 hover:border-[#C5A059]",
-      submitBtn:
-        "w-full bg-[#0F172A] text-[#F8F6F0] hover:bg-[#1E293B] border border-[#C5A059]/50 py-3.5 px-6 text-sm font-medium tracking-wide transition-colors flex items-center justify-center gap-2 disabled:opacity-60",
-      successCard: "text-[#0F172A]",
-      successIcon: "text-[#C5A059]",
-      refBadge: "bg-[#0F172A] text-[#C5A059] border border-[#C5A059]/40",
-      muted: "text-slate-600",
-      errorBox: "bg-red-50 border border-red-200 text-red-800",
-    },
-    modern: {
-      wrapper:
-        "bg-white text-zinc-900 border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-sm",
-      label: "text-xs font-semibold text-zinc-700",
-      input:
-        "w-full bg-[#F4F4F5]/70 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/15 transition-all",
-      toggleActive:
-        "bg-[#064E3B] text-white border-[#064E3B] rounded-xl",
-      toggleIdle:
-        "bg-[#F4F4F5] text-zinc-700 border-zinc-200 hover:border-zinc-300 rounded-xl",
-      submitBtn:
-        "w-full bg-[#064E3B] text-white hover:bg-[#065F46] rounded-xl py-3.5 px-6 text-sm font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-60",
-      successCard: "text-zinc-900",
-      successIcon: "text-[#064E3B]",
-      refBadge: "bg-[#064E3B]/10 text-[#064E3B] rounded-lg",
-      muted: "text-zinc-600",
-      errorBox: "bg-red-50 border border-red-200 text-red-700 rounded-xl",
-    },
-    dark: {
-      wrapper:
-        "bg-[#141923] text-[#EAE6DF] border border-white/10 p-6 sm:p-8 shadow-2xl",
-      label:
-        "text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300",
-      input:
-        "w-full bg-[#0B0E14] border border-white/15 px-4 py-3 text-sm text-[#EAE6DF] placeholder:text-slate-500 focus:border-[#D4AF37] focus:outline-none focus:ring-1 focus:ring-[#D4AF37]/50 transition-colors",
-      toggleActive:
-        "bg-[#D4AF37] text-[#0B0E14] border-[#D4AF37] font-semibold",
-      toggleIdle:
-        "bg-[#0B0E14] text-slate-300 border-white/15 hover:border-[#D4AF37]/50",
-      submitBtn:
-        "w-full bg-[#D4AF37] text-[#0B0E14] hover:bg-[#E0BE52] py-3.5 px-6 text-sm font-semibold tracking-wider uppercase transition-colors flex items-center justify-center gap-2 disabled:opacity-60",
-      successCard: "text-[#EAE6DF]",
-      successIcon: "text-[#D4AF37]",
-      refBadge: "bg-[#0B0E14] text-[#D4AF37] border border-[#D4AF37]/40",
-      muted: "text-slate-400",
-      errorBox: "bg-red-950/60 border border-red-500/30 text-red-200",
-    },
-  }[theme];
+  const isDark = theme === "dark";
+  const rounded = theme === "modern" ? "rounded-lg" : "";
+
+  const wrapperClass = isDark
+    ? "border border-zinc-800 bg-[#141416] text-zinc-100 p-6 sm:p-8"
+    : theme === "modern"
+    ? "border border-zinc-200 bg-white text-zinc-900 rounded-xl p-6 sm:p-8"
+    : "border border-zinc-200 bg-white text-zinc-950 p-6 sm:p-8";
+
+  const labelClass = isDark
+    ? "block text-xs font-medium text-zinc-300"
+    : "block text-xs font-medium text-zinc-700";
+
+  const inputClass = isDark
+    ? `w-full border border-zinc-800 bg-[#0A0A0B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none transition-colors ${rounded}`
+    : `w-full border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition-colors ${rounded}`;
+
+  const activeToggle = isDark
+    ? `bg-white text-zinc-950 border-white ${rounded}`
+    : `bg-zinc-950 text-white border-zinc-950 ${rounded}`;
+
+  const idleToggle = isDark
+    ? `bg-[#0A0A0B] text-zinc-300 border-zinc-800 hover:border-zinc-600 ${rounded}`
+    : `bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-400 ${rounded}`;
+
+  const submitClass = isDark
+    ? `w-full bg-white text-zinc-950 hover:bg-zinc-200 py-3.5 px-6 text-sm font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-60 ${rounded}`
+    : `w-full bg-zinc-950 text-white hover:bg-zinc-800 py-3.5 px-6 text-sm font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-60 ${rounded}`;
 
   return (
-    <div className={styles.wrapper}>
-      <AnimatePresence mode="wait">
-        {submittedRef ? (
-          <motion.div
-            key="success"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35 }}
-            className={`py-6 text-center space-y-5 ${styles.successCard}`}
+    <div className={wrapperClass}>
+      {submittedRef ? (
+        <div className="py-8 text-center space-y-5">
+          <div
+            className={`mx-auto flex h-12 w-12 items-center justify-center border ${
+              isDark
+                ? "border-zinc-700 bg-zinc-900 text-white"
+                : "border-zinc-200 bg-zinc-50 text-zinc-950"
+            } ${rounded}`}
           >
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-current/15 bg-current/5">
-              <CheckCircle2 className={`h-7 w-7 ${styles.successIcon}`} />
+            <CheckCircle2 className="h-6 w-6" />
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-xl font-semibold">
+              Ön Görüşme Talebiniz Alındı
+            </h3>
+            <p
+              className={`mx-auto max-w-md text-sm leading-relaxed ${
+                isDark ? "text-zinc-400" : "text-zinc-600"
+              }`}
+            >
+              Sayın <strong>{fullName}</strong>, <strong>{topic}</strong>{" "}
+              konulu {meetingType === "ofis" ? "ofis içi yüz yüze" : "çevrim içi"}{" "}
+              görüşme talebiniz iletildi. Mesai saatleri içinde dönüş
+              yapılacaktır.
+            </p>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[11px] uppercase tracking-widest text-zinc-500">
+              Talep Referans Numaranız
+            </span>
+            <span
+              className={`inline-flex items-center gap-2 border px-4 py-2 font-mono text-sm font-semibold ${
+                isDark
+                  ? "border-zinc-700 bg-[#0A0A0B] text-white"
+                  : "border-zinc-300 bg-zinc-50 text-zinc-950"
+              } ${rounded}`}
+            >
+              <CalendarCheck className="h-4 w-4" />
+              {submittedRef}
+            </span>
+          </div>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex items-center gap-2 text-xs font-medium underline underline-offset-4 text-zinc-500 hover:text-current"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Yeni Talep Oluştur
+            </button>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor={`name-${theme}`} className={labelClass}>
+                Ad Soyad *
+              </label>
+              <input
+                id={`name-${theme}`}
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Örn. Mehmet Yılmaz"
+                className={inputClass}
+              />
             </div>
-            <div className="space-y-2">
-              <h3 className="text-xl font-semibold">
-                Ön Görüşme Talebiniz Alındı
-              </h3>
-              <p className={`mx-auto max-w-md text-sm leading-relaxed ${styles.muted}`}>
-                Sayın <strong>{fullName}</strong>, <strong>{topic}</strong>{" "}
-                konulu {meetingType === "ofis" ? "ofis içi yüz yüze" : "çevrim içi"}{" "}
-                randevu talebiniz sekreteryamıza iletilmiştir. Mesai saatleri
-                içerisinde en kısa sürede dönüş sağlanacaktır.
-              </p>
+            <div className="space-y-1.5">
+              <label htmlFor={`phone-${theme}`} className={labelClass}>
+                Telefon Numarası *
+              </label>
+              <input
+                id={`phone-${theme}`}
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="05XX XXX XX XX"
+                className={inputClass}
+              />
             </div>
-            <div className="flex flex-col items-center gap-2 pt-1">
-              <span className="text-xs uppercase tracking-widest opacity-60">
-                Talep Referans Numaranız
-              </span>
-              <span
-                className={`inline-flex items-center gap-2 px-4 py-2 font-mono text-sm font-semibold ${styles.refBadge}`}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor={`email-${theme}`} className={labelClass}>
+                E-posta Adresi *
+              </label>
+              <input
+                id={`email-${theme}`}
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="ornek@eposta.com"
+                className={inputClass}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor={`topic-${theme}`} className={labelClass}>
+                Hukuki Konu Alanı
+              </label>
+              <select
+                id={`topic-${theme}`}
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                className={inputClass}
               >
-                <CalendarCheck className="h-4 w-4" />
-                {submittedRef}
-              </span>
+                {PRACTICE_AREAS.map((area) => (
+                  <option
+                    key={area.id}
+                    value={area.title}
+                    className="bg-white text-zinc-900"
+                  >
+                    {area.title}
+                  </option>
+                ))}
+                <option
+                  value="Diğer Hukuki Konular"
+                  className="bg-white text-zinc-900"
+                >
+                  Diğer Hukuki Konular
+                </option>
+              </select>
             </div>
-            <div className="pt-3">
+          </div>
+
+          <div className="space-y-1.5">
+            <span className={labelClass}>Görüşme Tercihi</span>
+            <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={resetForm}
-                className="inline-flex items-center gap-2 text-xs font-medium underline underline-offset-4 opacity-80 hover:opacity-100"
+                onClick={() => setMeetingType("ofis")}
+                className={`border px-3 py-2.5 text-xs font-medium transition-colors ${
+                  meetingType === "ofis" ? activeToggle : idleToggle
+                }`}
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Yeni Bir Talep Oluştur
+                Levent Ofiste Yüz Yüze
+              </button>
+              <button
+                type="button"
+                onClick={() => setMeetingType("online")}
+                className={`border px-3 py-2.5 text-xs font-medium transition-colors ${
+                  meetingType === "online" ? activeToggle : idleToggle
+                }`}
+              >
+                Çevrim İçi Görüntülü
               </button>
             </div>
-          </motion.div>
-        ) : (
-          <motion.form
-            key="form"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onSubmit={handleSubmit}
-            className="space-y-4"
-            noValidate
-          >
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <label htmlFor={`name-${theme}`} className={styles.label}>
-                  Ad Soyad *
-                </label>
-                <input
-                  id={`name-${theme}`}
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Örn. Mehmet Yılmaz"
-                  className={styles.input}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label htmlFor={`phone-${theme}`} className={styles.label}>
-                  Telefon Numarası *
-                </label>
-                <input
-                  id={`phone-${theme}`}
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="05XX XXX XX XX"
-                  className={styles.input}
-                />
-              </div>
-            </div>
+          </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <label htmlFor={`email-${theme}`} className={styles.label}>
-                  E-posta Adresi *
-                </label>
-                <input
-                  id={`email-${theme}`}
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ornek@eposta.com"
-                  className={styles.input}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label htmlFor={`topic-${theme}`} className={styles.label}>
-                  Hukuki Konu Alanı
-                </label>
-                <select
-                  id={`topic-${theme}`}
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                  className={styles.input}
-                >
-                  {PRACTICE_AREAS.map((area) => (
-                    <option
-                      key={area.id}
-                      value={area.title}
-                      className="bg-white text-slate-900"
-                    >
-                      {area.title}
-                    </option>
-                  ))}
-                  <option
-                    value="Diğer Hukuki Konular"
-                    className="bg-white text-slate-900"
-                  >
-                    Diğer Hukuki Konular
-                  </option>
-                </select>
-              </div>
-            </div>
-
-            {/* Meeting preference */}
-            <div className="space-y-1.5">
-              <span className={styles.label}>Görüşme Tercihi</span>
-              <div className="grid grid-cols-2 gap-3 pt-0.5">
-                <button
-                  type="button"
-                  onClick={() => setMeetingType("ofis")}
-                  className={`border px-3 py-2.5 text-xs font-medium transition-colors ${
-                    meetingType === "ofis"
-                      ? styles.toggleActive
-                      : styles.toggleIdle
-                  }`}
-                >
-                  Levent Ofiste Yüz Yüze
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMeetingType("online")}
-                  className={`border px-3 py-2.5 text-xs font-medium transition-colors ${
-                    meetingType === "online"
-                      ? styles.toggleActive
-                      : styles.toggleIdle
-                  }`}
-                >
-                  Çevrim İçi Görüntülü
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor={`message-${theme}`} className={styles.label}>
-                Kısa Konu Özeti *
-              </label>
-              <textarea
-                id={`message-${theme}`}
-                rows={4}
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Süreciniz ve varsa tebliğ tarihleri hakkında kısa bilgi paylaşabilirsiniz..."
-                className={styles.input}
-              />
-            </div>
-
-            {/* KVKK Consent */}
-            <label className="flex items-start gap-2.5 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={kvkkAccepted}
-                onChange={(e) => setKvkkAccepted(e.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 accent-[#064E3B]"
-              />
-              <span className={`text-xs leading-relaxed ${styles.muted}`}>
-                6698 sayılı KVKK kapsamında, iletişim bilgilerimin yalnızca ön
-                görüşme randevusu planlanması amacıyla işlenmesini kabul
-                ediyorum. Bu formun gönderilmesi tek başına avukat-müvekkil
-                ilişkisi kurmaz.
-              </span>
+          <div className="space-y-1.5">
+            <label htmlFor={`message-${theme}`} className={labelClass}>
+              Kısa Konu Özeti *
             </label>
+            <textarea
+              id={`message-${theme}`}
+              rows={4}
+              required
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Süreciniz ve varsa tebliğ tarihleri hakkında kısa bilgi paylaşabilirsiniz..."
+              className={inputClass}
+            />
+          </div>
 
-            {error && (
-              <div
-                role="alert"
-                className={`flex items-center gap-2 px-3.5 py-2.5 text-xs ${styles.errorBox}`}
-              >
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>{error}</span>
-              </div>
-            )}
+          <label className="flex items-start gap-2.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={kvkkAccepted}
+              onChange={(e) => setKvkkAccepted(e.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-zinc-900"
+            />
+            <span className="text-xs leading-relaxed text-zinc-500">
+              6698 sayılı KVKK kapsamında iletişim bilgilerimin yalnızca ön
+              görüşme randevusu planlanması amacıyla işlenmesini onaylıyorum. Bu
+              formun gönderilmesi tek başına avukat-müvekkil ilişkisi kurmaz.
+            </span>
+          </label>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className={styles.submitBtn}
+          {error && (
+            <div
+              role="alert"
+              className={`flex items-center gap-2 border px-3.5 py-2.5 text-xs ${
+                isDark
+                  ? "border-red-900 bg-red-950/60 text-red-200"
+                  : "border-red-200 bg-red-50 text-red-800"
+              } ${rounded}`}
             >
-              <Send className="h-4 w-4" />
-              {isSubmitting
-                ? "Talebiniz İletiliyor..."
-                : "Ön Görüşme Talebi Gönder"}
-            </button>
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
 
-            <p className={`flex items-center justify-center gap-1.5 text-[11px] ${styles.muted}`}>
-              <Lock className="h-3 w-3" />
-              Paylaşılan bilgiler avukatlık meslek sırrı ve gizlilik ilkesi
-              kapsamında korunur.
-            </p>
-          </motion.form>
-        )}
-      </AnimatePresence>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className={submitClass}
+          >
+            <Send className="h-4 w-4" />
+            {isSubmitting
+              ? "Talebiniz İletiliyor..."
+              : "Ön Görüşme Talebi Gönder"}
+          </button>
+
+          <p className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
+            <Lock className="h-3 w-3" />
+            Bilgileriniz meslek sırrı ve gizlilik ilkesi kapsamında korunur.
+          </p>
+        </form>
+      )}
     </div>
   );
 }
