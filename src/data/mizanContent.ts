@@ -1,4 +1,4 @@
-import type { Language, MonochromeTone } from "@/types/theme";
+import type { Language } from "@/types/theme";
 
 export interface EducationRecord {
   period: string;
@@ -46,8 +46,6 @@ export interface LocalizedContent {
     contact: string;
     cta: string;
   };
-  tones: Record<MonochromeTone, string>;
-  toneSwitcherLabel: string;
   hero: {
     eyebrow: string;
     headline: string;
@@ -149,18 +147,12 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
       role: "Hukuk Danışmanı • İstanbul",
     },
     nav: {
-      education: "Hakkımda & Eğitim",
-      cases: "Nasıl Yardımcı Olurum?",
+      education: "Hakkımda",
+      cases: "Hizmetler",
       articles: "Rehberler",
       contact: "İletişim",
       cta: "Görüşme Al",
     },
-    tones: {
-      white: "Beyaz",
-      gray: "Gri",
-      black: "Siyah",
-    },
-    toneSwitcherLabel: "Görünüm",
     hero: {
       eyebrow: "Kazım Dehghan • I.C.I Hukuk Danışmanlığı • İstanbul",
       headline:
@@ -449,18 +441,12 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
       role: "مشاور حقوقی در ترکیه • استانبول",
     },
     nav: {
-      education: "درباره من و تحصیلات",
-      cases: "چگونه کمک می‌کنم؟",
+      education: "درباره من",
+      cases: "خدمات",
       articles: "راهنماها",
       contact: "تماس",
       cta: "درخواست مشاوره",
     },
-    tones: {
-      white: "سفید",
-      gray: "خاکستری",
-      black: "مشکی",
-    },
-    toneSwitcherLabel: "رنگ صفحه",
     hero: {
       eyebrow: "کاظم دهقان • I.C.I دفتر حقوقی میزان • استانبول",
       headline:
@@ -749,18 +735,12 @@ export const MIZAN_CONTENT: Record<Language, LocalizedContent> = {
       role: "Legal Consultant • Istanbul",
     },
     nav: {
-      education: "About & Education",
-      cases: "How I Can Help",
+      education: "About",
+      cases: "Services",
       articles: "Guides",
       contact: "Contact",
       cta: "Book a Call",
     },
-    tones: {
-      white: "White",
-      gray: "Gray",
-      black: "Black",
-    },
-    toneSwitcherLabel: "Appearance",
     hero: {
       eyebrow: "Kazem Dehghan • I.C.I Legal Consultancy • Istanbul",
       headline:

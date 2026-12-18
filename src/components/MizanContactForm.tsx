@@ -2,18 +2,15 @@
 
 import { useState } from "react";
 import { Check, AlertCircle } from "lucide-react";
-import type { MonochromeTone } from "@/types/theme";
 import type { LocalizedContent } from "@/data/mizanContent";
 
 interface MizanContactFormProps {
   content: LocalizedContent;
-  tone: MonochromeTone;
   preselectedTopic?: string;
 }
 
 export function MizanContactForm({
   content,
-  tone,
   preselectedTopic,
 }: MizanContactFormProps) {
   const topics = content.casesSection.items.map((item) => item.title);
@@ -85,44 +82,26 @@ export function MizanContactForm({
     setError(null);
   };
 
-  const isDark = tone === "black";
-
-  const inputClass = isDark
-    ? "w-full border border-zinc-800 bg-[#0A0A0B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-400 focus:outline-none transition-colors"
-    : "w-full border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none transition-colors";
-
-  const labelClass = isDark
-    ? "block text-xs font-medium text-zinc-400"
-    : "block text-xs font-medium text-zinc-700";
+  const inputClass =
+    "w-full border border-zinc-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none transition-colors";
+  const labelClass = "block text-sm font-medium text-zinc-800";
 
   return (
-    <div
-      className={`border p-6 sm:p-8 ${
-        isDark
-          ? "border-zinc-800 bg-[#111112]"
-          : "border-zinc-200 bg-white"
-      }`}
-    >
+    <div className="border border-zinc-200 bg-white p-5 sm:p-8">
       {refCode ? (
         <div className="py-8 text-center space-y-4">
-          <div
-            className={`mx-auto flex h-10 w-10 items-center justify-center border ${
-              isDark
-                ? "border-zinc-700 text-white"
-                : "border-zinc-900 text-zinc-950"
-            }`}
-          >
-            <Check className="h-5 w-5" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center border border-zinc-900 text-zinc-950">
+            <Check className="h-6 w-6" />
           </div>
-          <h3 className="text-lg font-semibold">{f.successTitle}</h3>
-          <p className="mx-auto max-w-sm text-sm leading-7 text-zinc-500">
+          <h3 className="text-xl font-semibold text-zinc-950">
+            {f.successTitle}
+          </h3>
+          <p className="mx-auto max-w-sm text-[15px] leading-7 text-zinc-700">
             {f.successBody}
           </p>
           <div className="pt-1">
-            <span className="block text-[11px] text-zinc-500">
-              {f.refLabel}
-            </span>
-            <span className="mt-1 inline-block font-mono text-sm font-semibold">
+            <span className="block text-xs text-zinc-500">{f.refLabel}</span>
+            <span className="mt-1 inline-block font-mono text-base font-semibold text-zinc-950">
               {refCode}
             </span>
           </div>
@@ -130,16 +109,16 @@ export function MizanContactForm({
             <button
               type="button"
               onClick={reset}
-              className="text-xs underline underline-offset-4 text-zinc-500 hover:text-current"
+              className="text-sm font-medium underline underline-offset-4 text-zinc-700 hover:text-zinc-950"
             >
               {f.newRequestBtn}
             </button>
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="space-y-2">
               <label htmlFor="mizan-name" className={labelClass}>
                 {f.nameLabel}
               </label>
@@ -153,7 +132,7 @@ export function MizanContactForm({
                 className={inputClass}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label htmlFor="mizan-phone" className={labelClass}>
                 {f.phoneLabel}
               </label>
@@ -170,7 +149,7 @@ export function MizanContactForm({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <label htmlFor="mizan-topic" className={labelClass}>
               {f.topicLabel}
             </label>
@@ -191,7 +170,7 @@ export function MizanContactForm({
             </select>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <label htmlFor="mizan-message" className={labelClass}>
               {f.messageLabel}
             </label>
@@ -206,14 +185,14 @@ export function MizanContactForm({
             />
           </div>
 
-          <label className="flex items-start gap-2.5 cursor-pointer select-none">
+          <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={accepted}
               onChange={(e) => setAccepted(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-zinc-900"
+              className="mt-1 h-4 w-4 shrink-0 accent-zinc-950"
             />
-            <span className="text-xs leading-6 text-zinc-500">
+            <span className="text-sm leading-6 text-zinc-700">
               {f.privacyText}
             </span>
           </label>
@@ -221,11 +200,7 @@ export function MizanContactForm({
           {error && (
             <div
               role="alert"
-              className={`flex items-center gap-2 border px-3 py-2 text-xs ${
-                isDark
-                  ? "border-red-900 bg-red-950/50 text-red-200"
-                  : "border-red-200 bg-red-50 text-red-700"
-              }`}
+              className="flex items-center gap-2.5 border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
             >
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
@@ -235,18 +210,12 @@ export function MizanContactForm({
           <button
             type="submit"
             disabled={submitting}
-            className={`w-full py-3 px-5 text-sm font-medium transition-colors disabled:opacity-60 ${
-              isDark
-                ? "bg-white text-zinc-950 hover:bg-zinc-200"
-                : "bg-zinc-950 text-white hover:bg-zinc-800"
-            }`}
+            className="w-full bg-zinc-950 py-3.5 px-6 text-base font-medium text-white hover:bg-zinc-800 transition-colors disabled:opacity-60"
           >
             {submitting ? f.submittingBtn : f.submitBtn}
           </button>
 
-          <p className="text-center text-[11px] text-zinc-500">
-            {f.privacyFoot}
-          </p>
+          <p className="text-center text-xs text-zinc-600">{f.privacyFoot}</p>
         </form>
       )}
     </div>

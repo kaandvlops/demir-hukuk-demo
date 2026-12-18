@@ -1,5 +1,4 @@
 export type Language = "tr" | "fa" | "en";
-export type MonochromeTone = "white" | "gray" | "black";
 
 export const LANGUAGE_OPTIONS: {
   id: Language;

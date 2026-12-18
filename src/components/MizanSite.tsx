@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   BookOpen,
 } from "lucide-react";
-import type { Language, MonochromeTone } from "@/types/theme";
+import type { Language } from "@/types/theme";
 import {
   CONTACT_DATA,
   MIZAN_CONTENT,
@@ -27,10 +27,10 @@ import { MizanContactForm } from "@/components/MizanContactForm";
 import { MizanArticleModal } from "@/components/MizanArticleModal";
 import { TurkeyFlag, IranFlag } from "@/components/CountryFlags";
 import { IciLogoMark } from "@/components/IciLogoMark";
-import { LanguageDropdown, ToneDropdown } from "@/components/HeaderControls";
+import { LanguageDropdown } from "@/components/HeaderControls";
 
 function CaseIcon({ id, className }: { id: string; className?: string }) {
-  const props = { className: className ?? "h-4 w-4", strokeWidth: 1.4 };
+  const props = { className: className ?? "h-4 w-4", strokeWidth: 1.5 };
   switch (id) {
     case "gayrimenkul-tapu":
       return <Building2 {...props} />;
@@ -47,7 +47,6 @@ function CaseIcon({ id, className }: { id: string; className?: string }) {
 
 export function MizanSite() {
   const [lang, setLang] = useState<Language>("tr");
-  const [tone, setTone] = useState<MonochromeTone>("white");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeArticle, setActiveArticle] = useState<LegalArticle | null>(null);
   const [preselectedTopic, setPreselectedTopic] = useState<string | undefined>(
@@ -58,38 +57,25 @@ export function MizanSite() {
     const rafId = window.requestAnimationFrame(() => {
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
-      const urlTone = params.get("tema");
       if (urlLang === "tr" || urlLang === "fa" || urlLang === "en") {
         setLang(urlLang);
-      }
-      if (urlTone === "white" || urlTone === "gray" || urlTone === "black") {
-        setTone(urlTone);
       }
     });
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
-  const syncUrl = useCallback((nextLang: Language, nextTone: MonochromeTone) => {
+  const handleLangChange = useCallback((nextLang: Language) => {
+    setLang(nextLang);
+    setActiveArticle(null);
     try {
       const url = new URL(window.location.href);
       url.searchParams.set("lang", nextLang);
-      url.searchParams.set("tema", nextTone);
+      url.searchParams.delete("tema");
       window.history.replaceState({}, "", url.toString());
     } catch {
       // Ignore history errors
     }
   }, []);
-
-  const handleLangChange = (nextLang: Language) => {
-    setLang(nextLang);
-    setActiveArticle(null);
-    syncUrl(nextLang, tone);
-  };
-
-  const handleToneChange = (nextTone: MonochromeTone) => {
-    setTone(nextTone);
-    syncUrl(lang, nextTone);
-  };
 
   const handleRequestConsultation = useCallback((topic?: string) => {
     if (topic) setPreselectedTopic(topic);
@@ -100,56 +86,6 @@ export function MizanSite() {
 
   const content = MIZAN_CONTENT[lang];
   const isPersian = lang === "fa";
-  const isDark = tone === "black";
-
-  const theme = {
-    white: {
-      pageBg: "bg-white text-zinc-950",
-      bandBg: "bg-[#FAFAFA]",
-      headerBg: "bg-white/95 border-zinc-200",
-      border: "border-zinc-200",
-      divide: "divide-zinc-200",
-      heading: "text-zinc-950",
-      body: "text-zinc-600",
-      muted: "text-zinc-500",
-      primaryBtn: "bg-zinc-950 text-white hover:bg-zinc-800",
-      secondaryBtn:
-        "border border-zinc-300 text-zinc-900 hover:border-zinc-950 bg-white",
-      surface: "bg-white border-zinc-200",
-      hoverRow: "hover:bg-zinc-50/90",
-    },
-    gray: {
-      pageBg: "bg-[#F3F3F3] text-zinc-950",
-      bandBg: "bg-[#EBEBEB]",
-      headerBg: "bg-[#F3F3F3]/95 border-zinc-300",
-      border: "border-zinc-300",
-      divide: "divide-zinc-300",
-      heading: "text-zinc-950",
-      body: "text-zinc-700",
-      muted: "text-zinc-500",
-      primaryBtn: "bg-zinc-900 text-white hover:bg-zinc-800",
-      secondaryBtn:
-        "border border-zinc-400 text-zinc-900 hover:border-zinc-950 bg-white/80",
-      surface: "bg-white border-zinc-300/80",
-      hoverRow: "hover:bg-white/60",
-    },
-    black: {
-      pageBg: "bg-[#0A0A0B] text-zinc-100",
-      bandBg: "bg-[#111113]",
-      headerBg: "bg-[#0A0A0B]/95 border-zinc-800",
-      border: "border-zinc-800",
-      divide: "divide-zinc-800",
-      heading: "text-white",
-      body: "text-zinc-400",
-      muted: "text-zinc-500",
-      primaryBtn: "bg-white text-zinc-950 hover:bg-zinc-200",
-      secondaryBtn:
-        "border border-zinc-700 text-zinc-200 hover:border-white hover:text-white",
-      surface: "bg-[#111113] border-zinc-800",
-      hoverRow: "hover:bg-white/[0.025]",
-    },
-  }[tone];
-
   const headingFont = isPersian ? "font-persian font-semibold" : "font-editorial";
 
   const navLinks = [
@@ -163,62 +99,53 @@ export function MizanSite() {
     <div
       dir={content.dir}
       lang={lang}
-      className={`min-h-screen ${theme.pageBg} ${
+      className={`min-h-screen bg-white text-zinc-950 ${
         isPersian ? "font-persian" : "font-sans"
       }`}
     >
-      {/* ULTRA-CLEAN SINGLE-ROW HEADER WITH VECTOR I.C.I EMBLEM & COMPACT DROPDOWNS */}
-      <header className={`sticky top-0 z-30 border-b backdrop-blur-sm ${theme.headerBg}`}>
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
-          {/* Brand Lockup */}
-          <a href="#" className="flex items-center gap-3 min-w-0">
-            <IciLogoMark className={`h-8 w-8 ${theme.heading}`} />
-            <span className={`h-5 w-px shrink-0 ${isDark ? "bg-zinc-800" : "bg-zinc-200"}`} />
-            <div className="min-w-0">
+      {/* PURE WHITE, SPACIOUS HEADER — ZERO TRUNCATION ON MOBILE OR DESKTOP */}
+      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+          <a href="#" className="flex items-center gap-3 shrink-0">
+            <IciLogoMark className="h-9 w-9 text-zinc-950" />
+            <span className="hidden sm:block h-6 w-px bg-zinc-200" />
+            <div>
               <div className="flex items-baseline gap-2">
-                <span className={`text-xs font-bold tracking-[0.16em] ${theme.heading}`}>
+                <span className="text-xs font-bold tracking-[0.14em] text-zinc-950">
                   I.C.I
                 </span>
-                <span className={`text-sm font-medium truncate ${headingFont} ${theme.heading}`}>
+                <span
+                  className={`text-base font-semibold leading-tight text-zinc-950 sm:text-lg whitespace-nowrap ${headingFont}`}
+                >
                   {content.brand.name}
                 </span>
               </div>
-              <p className={`hidden sm:block text-[10px] tracking-wide truncate ${theme.muted}`}>
+              <p className="hidden xl:block text-xs text-zinc-600 whitespace-nowrap">
                 International Investment Consultant Lawyer
               </p>
             </div>
           </a>
 
-          {/* Center Navigation */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Menu">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Menu">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className={`text-xs font-medium transition-colors ${theme.body} hover:${theme.heading}`}
+                className="whitespace-nowrap text-sm font-medium text-zinc-700 hover:text-zinc-950 transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Compact Right Controls: Language Dropdown + Tone Dropdown + CTA */}
-          <div className="flex items-center gap-2 shrink-0">
-            <LanguageDropdown
-              lang={lang}
-              isDark={isDark}
-              onChange={handleLangChange}
-            />
-            <ToneDropdown
-              tone={tone}
-              toneLabels={content.tones}
-              switcherLabel={content.toneSwitcherLabel}
-              isDark={isDark}
-              onChange={handleToneChange}
-            />
+          {/* Compact Right Controls: Language Dropdown + Primary CTA */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <LanguageDropdown lang={lang} onChange={handleLangChange} />
+
             <a
               href="#iletisim"
-              className={`hidden lg:inline-flex items-center px-3.5 py-1.5 text-xs font-medium transition-colors ${theme.primaryBtn}`}
+              className="hidden lg:inline-flex h-10 items-center whitespace-nowrap bg-zinc-950 px-4 text-sm font-medium text-white hover:bg-zinc-800 transition-colors"
             >
               {content.nav.cta}
             </a>
@@ -226,60 +153,70 @@ export function MizanSite() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className={`md:hidden border p-1.5 ${theme.border} ${theme.heading}`}
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center border border-zinc-300 text-zinc-900"
               aria-label="Menu"
             >
               {mobileMenuOpen ? (
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               ) : (
-                <Menu className="h-4 w-4" />
+                <Menu className="h-5 w-5" />
               )}
             </button>
           </div>
         </div>
 
+        {/* Clean Spacious Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <nav className={`border-t px-5 py-3 md:hidden ${theme.border} ${theme.pageBg}`}>
-            <div className={`flex flex-col divide-y ${theme.divide}`}>
+          <nav className="border-t border-zinc-200 bg-white px-5 py-4 lg:hidden">
+            <div className="flex flex-col divide-y divide-zinc-200">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`py-3 text-sm ${theme.body}`}
+                  className="py-3.5 text-base font-medium text-zinc-800 hover:text-zinc-950"
                 >
                   {link.label}
                 </a>
               ))}
+              <div className="pt-4">
+                <a
+                  href="#iletisim"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex w-full items-center justify-center bg-zinc-950 py-3.5 text-base font-medium text-white"
+                >
+                  {content.nav.cta}
+                </a>
+              </div>
             </div>
           </nav>
         )}
       </header>
 
       <main>
-        {/* 1. HERO — Calm Architectural Balance, Portrait Properly Framed, Hairline Credentials */}
-        <section className={`border-b py-14 sm:py-22 ${theme.border}`}>
+        {/* 1. HERO — Generous Mobile & Desktop Breathing Space, Larger Crisp Text */}
+        <section className="border-b border-zinc-200 py-12 sm:py-20">
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-              <div className="space-y-7 lg:col-span-7">
-                <p className={`text-[11px] font-medium tracking-[0.18em] uppercase ${theme.muted}`}>
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="space-y-6 lg:col-span-7">
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-zinc-600">
                   {content.hero.eyebrow}
                 </p>
 
                 <h1
-                  className={`text-3xl leading-[1.18] tracking-tight sm:text-5xl ${headingFont} ${theme.heading}`}
+                  className={`text-[32px] leading-[1.2] tracking-tight text-zinc-950 sm:text-5xl ${headingFont}`}
                 >
                   {content.hero.headline}
                 </h1>
 
-                <p className={`text-sm leading-8 sm:text-base ${theme.body}`}>
+                <p className="text-base leading-8 text-zinc-700 sm:text-[17px] sm:leading-8">
                   {content.hero.lead}
                 </p>
 
-                <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                   <a
                     href="#iletisim"
-                    className={`inline-flex items-center justify-center px-6 py-3.5 text-xs font-medium tracking-wide transition-colors ${theme.primaryBtn}`}
+                    className="inline-flex min-h-[48px] items-center justify-center bg-zinc-950 px-7 py-3.5 text-sm font-medium text-white hover:bg-zinc-800 transition-colors sm:text-[15px]"
                   >
                     {content.hero.primaryCta}
                   </a>
@@ -287,44 +224,40 @@ export function MizanSite() {
                     href={CONTACT_DATA.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-medium transition-colors ${theme.secondaryBtn}`}
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-zinc-300 bg-white px-6 py-3.5 text-sm font-medium text-zinc-900 hover:border-zinc-950 transition-colors sm:text-[15px]"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
+                    <MessageCircle className="h-4 w-4" strokeWidth={1.7} />
                     <span dir="ltr">{CONTACT_DATA.trPhoneDisplay}</span>
                   </a>
                 </div>
               </div>
 
-              {/* Real Kazım Bey Office Portrait — Balanced Subject Framing */}
+              {/* Real Kazım Bey Office Portrait */}
               <div className="lg:col-span-5">
-                <figure className={`mx-auto max-w-xs sm:max-w-sm lg:max-w-none border ${theme.surface}`}>
-                  <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <figure className="mx-auto max-w-md lg:max-w-none border border-zinc-200 bg-white">
+                  <div className="relative aspect-[4/4.8] w-full overflow-hidden">
                     <Image
                       src="/images/kazim-dehghan.jpg"
-                      alt={`${content.brand.name} — I.C.I International Investment Consultant Lawyer`}
+                      alt={`${content.brand.name} — I.C.I`}
                       fill
                       priority
-                      sizes="(max-width: 1024px) 100vw, 400px"
+                      sizes="(max-width: 1024px) 100vw, 420px"
                       className="object-cover object-[70%_20%]"
                     />
                   </div>
-                  <figcaption className={`border-t px-4 py-3 text-xs ${theme.border}`}>
-                    <span className={`font-medium ${theme.heading}`}>
+                  <figcaption className="border-t border-zinc-200 px-4 py-3.5 text-sm text-zinc-700">
+                    <span className="font-semibold text-zinc-950">
                       {content.brand.name}
                     </span>
-                    <span className={`mx-2 ${theme.muted}`}>—</span>
-                    <span className={theme.muted}>
-                      {content.hero.portraitCaptionRole}
-                    </span>
+                    <span className="mx-2 text-zinc-400">—</span>
+                    <span>{content.hero.portraitCaptionRole}</span>
                   </figcaption>
                 </figure>
               </div>
             </div>
 
             {/* Clean Hairline-Divided 3-Column Credentials Bar */}
-            <div
-              className={`mt-14 grid grid-cols-1 border-t sm:grid-cols-3 sm:divide-x ${theme.border} ${theme.divide}`}
-            >
+            <div className="mt-12 grid grid-cols-1 border-t border-zinc-200 sm:mt-14 sm:grid-cols-3 sm:divide-x sm:divide-zinc-200">
               {content.hero.credentials.map((cred, idx) => (
                 <div
                   key={idx}
@@ -332,14 +265,14 @@ export function MizanSite() {
                     idx === 0
                       ? "sm:pe-6"
                       : idx === 1
-                      ? "sm:px-6 border-t sm:border-t-0"
-                      : "sm:ps-6 border-t sm:border-t-0"
-                  } ${theme.border}`}
+                      ? "border-t border-zinc-200 sm:border-t-0 sm:px-6"
+                      : "border-t border-zinc-200 sm:border-t-0 sm:ps-6"
+                  }`}
                 >
-                  <p className={`text-[11px] uppercase tracking-wider ${theme.muted}`}>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                     {cred.label}
                   </p>
-                  <p className={`mt-1 text-sm font-medium ${theme.heading}`}>
+                  <p className="mt-1.5 text-[15px] font-medium leading-snug text-zinc-950">
                     {cred.value}
                   </p>
                 </div>
@@ -348,34 +281,34 @@ export function MizanSite() {
           </div>
         </section>
 
-        {/* 2. EDUCATION & ACADEMIC BACKGROUND — Pure Hairline Ledger + Official Seal */}
+        {/* 2. EDUCATION & WORKING STYLE */}
         <section
           id="egitim"
-          className={`border-b py-16 sm:py-22 ${theme.bandBg} ${theme.border}`}
+          className="scroll-mt-20 border-b border-zinc-200 bg-[#FAFAFA] py-14 sm:py-22"
         >
           <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-12">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
-              <div className="space-y-3 md:col-span-8">
-                <p className={`text-[11px] font-medium uppercase tracking-[0.18em] ${theme.muted}`}>
+              <div className="space-y-3.5 md:col-span-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
                   {content.educationSection.eyebrow}
                 </p>
                 <h2
-                  className={`text-2xl sm:text-4xl ${headingFont} ${theme.heading}`}
+                  className={`text-3xl leading-tight text-zinc-950 sm:text-4xl ${headingFont}`}
                 >
                   {content.educationSection.heading}
                 </h2>
-                <p className={`text-sm leading-8 ${theme.body}`}>
+                <p className="text-base leading-8 text-zinc-700">
                   {content.educationSection.intro}
                 </p>
               </div>
 
-              {/* Official I.C.I Stamp Seal (Monochrome-Harmonized) */}
+              {/* Official I.C.I Seal */}
               <div className="md:col-span-4">
-                <div className={`mx-auto max-w-[180px] md:ms-auto md:me-0 border ${theme.surface}`}>
+                <div className="mx-auto max-w-[180px] md:ms-auto md:me-0 border border-zinc-200 bg-white">
                   <div className="relative aspect-square w-full overflow-hidden">
                     <Image
                       src="/images/ici-seal.png"
-                      alt="I.C.I — International Investment Consultant Lawyer Seal"
+                      alt="I.C.I — International Investment Consultant Lawyer"
                       fill
                       sizes="180px"
                       className="object-cover grayscale-[45%] contrast-[1.03]"
@@ -385,25 +318,25 @@ export function MizanSite() {
               </div>
             </div>
 
-            <div className={`divide-y border-y ${theme.border} ${theme.divide}`}>
+            <div className="divide-y divide-zinc-200 border-y border-zinc-200">
               {content.educationSection.records.map((rec, idx) => (
                 <div
                   key={idx}
-                  className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
+                  className="grid grid-cols-1 gap-2.5 py-7 sm:grid-cols-12 sm:gap-6"
                 >
-                  <div className={`text-xs font-medium sm:col-span-3 ${theme.muted}`}>
+                  <div className="text-sm font-semibold text-zinc-500 sm:col-span-3">
                     {rec.period}
                   </div>
                   <div className="space-y-1.5 sm:col-span-9">
                     <h3
-                      className={`text-lg sm:text-xl ${headingFont} ${theme.heading}`}
+                      className={`text-xl text-zinc-950 sm:text-2xl ${headingFont}`}
                     >
                       {rec.institution}
                     </h3>
-                    <p className={`text-xs font-medium ${theme.heading}`}>
+                    <p className="text-sm font-semibold text-zinc-800">
                       {rec.program}
                     </p>
-                    <p className={`pt-1 text-sm leading-7 ${theme.body}`}>
+                    <p className="pt-1 text-[15px] leading-8 text-zinc-700 sm:text-base">
                       {rec.detail}
                     </p>
                   </div>
@@ -411,16 +344,16 @@ export function MizanSite() {
               ))}
             </div>
 
-            {/* Selected Academic Research Papers — Clean Hairline Grid */}
+            {/* Key Research & Experience Topics */}
             <div className="space-y-4">
-              <p className={`text-[11px] font-medium uppercase tracking-[0.18em] ${theme.muted}`}>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
                 {content.educationSection.researchLabel}
               </p>
               <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                 {content.educationSection.researchTopics.map((topic, idx) => (
                   <p
                     key={idx}
-                    className={`border-s ps-4 py-0.5 text-sm leading-7 ${theme.border} ${theme.body}`}
+                    className="border-s-2 border-zinc-300 ps-4 py-0.5 text-[15px] leading-7 text-zinc-700"
                   >
                     {topic}
                   </p>
@@ -430,51 +363,51 @@ export function MizanSite() {
           </div>
         </section>
 
-        {/* 3. HANDLED CASES & CORE PRACTICE MATTERS — Crisp Hairline Rows */}
-        <section id="davalar" className={`border-b py-16 sm:py-22 ${theme.border}`}>
+        {/* 3. HOW I CAN HELP — CLEAR HAIRLINE ROWS */}
+        <section id="davalar" className="scroll-mt-20 border-b border-zinc-200 py-14 sm:py-22">
           <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-12">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div className="space-y-2.5">
-                <p className={`text-[11px] font-medium uppercase tracking-[0.18em] ${theme.muted}`}>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
                   {content.casesSection.eyebrow}
                 </p>
                 <h2
-                  className={`text-2xl sm:text-4xl ${headingFont} ${theme.heading}`}
+                  className={`text-3xl leading-tight text-zinc-950 sm:text-4xl ${headingFont}`}
                 >
                   {content.casesSection.heading}
                 </h2>
               </div>
-              <p className={`max-w-sm text-xs leading-6 ${theme.muted}`}>
+              <p className="max-w-md text-sm leading-7 text-zinc-600">
                 {content.casesSection.note}
               </p>
             </div>
 
-            <div className={`divide-y border-y ${theme.border} ${theme.divide}`}>
+            <div className="divide-y divide-zinc-200 border-y border-zinc-200">
               {content.casesSection.items.map((item) => (
                 <div
                   key={item.id}
                   className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:gap-6"
                 >
                   <div className="space-y-1.5 lg:col-span-3">
-                    <div className={`inline-flex items-center gap-2 ${theme.muted}`}>
+                    <div className="inline-flex items-center gap-2 text-zinc-700">
                       <CaseIcon id={item.id} className="h-4 w-4" />
-                      <span className="font-mono text-xs">{item.number}</span>
+                      <span className="font-mono text-sm font-medium">
+                        {item.number}
+                      </span>
                     </div>
-                    <p className={`text-xs leading-6 ${theme.muted}`}>
-                      {item.jurisdiction}
-                    </p>
+                    <p className="text-sm text-zinc-600">{item.jurisdiction}</p>
                   </div>
 
-                  <div className="space-y-3 lg:col-span-9">
+                  <div className="space-y-3.5 lg:col-span-9">
                     <h3
-                      className={`text-xl sm:text-2xl ${headingFont} ${theme.heading}`}
+                      className={`text-2xl leading-snug text-zinc-950 sm:text-[26px] ${headingFont}`}
                     >
                       {item.title}
                     </h3>
-                    <p className={`text-sm leading-7 ${theme.body}`}>
+                    <p className="text-[15px] leading-8 text-zinc-700 sm:text-base">
                       {item.summary}
                     </p>
-                    <ul className={`space-y-1.5 pt-1 text-xs leading-6 ${theme.body}`}>
+                    <ul className="space-y-2 pt-1 text-[15px] leading-7 text-zinc-700">
                       {item.points.map((pt, i) => (
                         <li key={i}>— {pt}</li>
                       ))}
@@ -483,10 +416,10 @@ export function MizanSite() {
                       <button
                         type="button"
                         onClick={() => handleRequestConsultation(item.title)}
-                        className={`inline-flex items-center gap-1 text-xs font-medium underline underline-offset-4 transition-opacity hover:opacity-70 ${theme.heading}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 underline underline-offset-4 hover:opacity-70 transition-opacity"
                       >
                         <span>{content.casesSection.inquireLabel}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
@@ -496,58 +429,56 @@ export function MizanSite() {
           </div>
         </section>
 
-        {/* 4. SELECTED LEGAL ARTICLES — Editorial Hairline Index */}
+        {/* 4. PRACTICAL GUIDES */}
         <section
           id="yazilar"
-          className={`border-b py-16 sm:py-22 ${theme.bandBg} ${theme.border}`}
+          className="scroll-mt-20 border-b border-zinc-200 bg-[#FAFAFA] py-14 sm:py-22"
         >
           <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-10">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div className="space-y-2">
-                <p className={`text-[11px] font-medium uppercase tracking-[0.18em] ${theme.muted}`}>
+              <div className="space-y-2.5">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
                   {content.articlesSection.eyebrow}
                 </p>
                 <h2
-                  className={`text-2xl sm:text-4xl ${headingFont} ${theme.heading}`}
+                  className={`text-3xl leading-tight text-zinc-950 sm:text-4xl ${headingFont}`}
                 >
                   {content.articlesSection.heading}
                 </h2>
               </div>
-              <p className={`text-xs ${theme.muted}`}>
+              <p className="text-sm text-zinc-600">
                 {content.articlesSection.hint}
               </p>
             </div>
 
-            <div className={`divide-y border-y ${theme.border} ${theme.divide}`}>
+            <div className="divide-y divide-zinc-200 border-y border-zinc-200">
               {content.articlesSection.items.map((article) => (
                 <article
                   key={article.id}
                   onClick={() => setActiveArticle(article)}
-                  className={`cursor-pointer grid grid-cols-1 gap-3 py-6 px-2 transition-colors lg:grid-cols-12 lg:items-center ${theme.hoverRow}`}
+                  className="cursor-pointer grid grid-cols-1 gap-3 py-7 px-2 hover:bg-white transition-colors lg:grid-cols-12 lg:items-center"
                 >
-                  <div className={`text-xs lg:col-span-3 space-y-1 ${theme.muted}`}>
-                    <p className={`inline-flex items-center gap-1.5 font-medium ${theme.heading}`}>
-                      <BookOpen className="h-3.5 w-3.5 opacity-60" strokeWidth={1.5} />
+                  <div className="text-sm lg:col-span-3 space-y-1 text-zinc-600">
+                    <p className="inline-flex items-center gap-1.5 font-semibold text-zinc-950">
+                      <BookOpen className="h-4 w-4 text-zinc-500" strokeWidth={1.6} />
                       <span>{article.category}</span>
                     </p>
                     <p>{article.readTime}</p>
                   </div>
-                  <div className="space-y-1.5 lg:col-span-7">
+                  <div className="space-y-2 lg:col-span-7">
                     <h3
-                      className={`text-lg sm:text-xl leading-snug ${headingFont} ${theme.heading}`}
+                      className={`text-xl leading-snug text-zinc-950 sm:text-2xl ${headingFont}`}
                     >
                       {article.title}
                     </h3>
-                    <p className={`text-xs leading-6 ${theme.body}`}>
+                    <p className="text-[15px] leading-7 text-zinc-700">
                       {article.excerpt}
                     </p>
                   </div>
-                  <div className="lg:col-span-2 lg:text-end">
-                    <span
-                      className={`inline-flex items-center gap-1 text-xs font-medium ${theme.heading}`}
-                    >
+                  <div className="pt-1 lg:pt-0 lg:col-span-2 lg:text-end">
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-zinc-950">
                       {content.articlesSection.readLabel}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
                 </article>
@@ -556,102 +487,102 @@ export function MizanSite() {
           </div>
         </section>
 
-        {/* 5. CONTACT & DIRECT CONSULTATION */}
-        <section id="iletisim" className="py-16 sm:py-22">
+        {/* 5. DIRECT CONTACT */}
+        <section id="iletisim" className="scroll-mt-20 py-14 sm:py-22">
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
               <div className="space-y-8 lg:col-span-5">
                 <div className="space-y-3">
-                  <p className={`text-[11px] font-medium uppercase tracking-[0.18em] ${theme.muted}`}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
                     {content.contactSection.eyebrow}
                   </p>
                   <h2
-                    className={`text-2xl sm:text-4xl ${headingFont} ${theme.heading}`}
+                    className={`text-3xl leading-tight text-zinc-950 sm:text-4xl ${headingFont}`}
                   >
                     {content.contactSection.heading}
                   </h2>
-                  <p className={`text-sm leading-7 ${theme.body}`}>
+                  <p className="text-base leading-8 text-zinc-700">
                     {content.contactSection.lead}
                   </p>
                 </div>
 
-                <div className={`divide-y border-y text-sm ${theme.border} ${theme.divide}`}>
-                  <div className="py-4 space-y-2">
-                    <p className={`inline-flex items-center gap-2 text-xs ${theme.muted}`}>
-                      <TurkeyFlag className="h-3 w-4.5" />
+                <div className="divide-y divide-zinc-200 border-y border-zinc-200 text-base">
+                  <div className="py-5 space-y-2.5">
+                    <p className="inline-flex items-center gap-2 text-sm text-zinc-600">
+                      <TurkeyFlag className="h-3.5 w-5" />
                       <span>{content.contactSection.trLineLabel}</span>
                     </p>
                     <div className="flex flex-wrap items-center gap-4">
                       <a
                         href={CONTACT_DATA.trPhoneHref}
                         dir="ltr"
-                        className={`inline-flex items-center gap-1.5 font-medium hover:underline ${theme.heading}`}
+                        className="inline-flex items-center gap-2 font-semibold text-zinc-950 hover:underline"
                       >
-                        <Phone className="h-3.5 w-3.5 opacity-60" strokeWidth={1.6} />
+                        <Phone className="h-4 w-4 text-zinc-600" strokeWidth={1.6} />
                         <span>{CONTACT_DATA.trPhoneDisplay}</span>
                       </a>
                       <a
                         href={CONTACT_DATA.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1 text-xs underline underline-offset-4 ${theme.body}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-800 underline underline-offset-4 hover:text-zinc-950"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
                         <span>{content.contactSection.whatsappLabel}</span>
                       </a>
                     </div>
                   </div>
 
-                  <div className="py-4 space-y-2">
-                    <p className={`inline-flex items-center gap-2 text-xs ${theme.muted}`}>
-                      <IranFlag className="h-3 w-4.5" />
+                  <div className="py-5 space-y-2.5">
+                    <p className="inline-flex items-center gap-2 text-sm text-zinc-600">
+                      <IranFlag className="h-3.5 w-5" />
                       <span>{content.contactSection.irLinesLabel}</span>
                     </p>
-                    <div className="flex flex-col gap-1.5" dir="ltr">
+                    <div className="flex flex-col gap-2" dir="ltr">
                       <a
                         href={CONTACT_DATA.irPhone1Href}
-                        className={`inline-flex w-fit items-center gap-1.5 font-medium hover:underline ${theme.heading}`}
+                        className="inline-flex w-fit items-center gap-2 font-semibold text-zinc-950 hover:underline"
                       >
-                        <Phone className="h-3.5 w-3.5 opacity-60" strokeWidth={1.6} />
+                        <Phone className="h-4 w-4 text-zinc-600" strokeWidth={1.6} />
                         <span>{CONTACT_DATA.irPhone1Display}</span>
                       </a>
                       <a
                         href={CONTACT_DATA.irPhone2Href}
-                        className={`inline-flex w-fit items-center gap-1.5 font-medium hover:underline ${theme.heading}`}
+                        className="inline-flex w-fit items-center gap-2 font-semibold text-zinc-950 hover:underline"
                       >
-                        <Phone className="h-3.5 w-3.5 opacity-60" strokeWidth={1.6} />
+                        <Phone className="h-4 w-4 text-zinc-600" strokeWidth={1.6} />
                         <span>{CONTACT_DATA.irPhone2Display}</span>
                       </a>
                     </div>
                   </div>
 
-                  <div className="py-4 space-y-2">
-                    <p className={`inline-flex items-center gap-2 text-xs ${theme.muted}`}>
-                      <Mail className="h-3.5 w-3.5 opacity-70" strokeWidth={1.6} />
+                  <div className="py-5 space-y-2">
+                    <p className="inline-flex items-center gap-2 text-sm text-zinc-600">
+                      <Mail className="h-4 w-4 text-zinc-600" strokeWidth={1.6} />
                       <span>{content.contactSection.emailLabel}</span>
                     </p>
-                    <div className="flex flex-col gap-1" dir="ltr">
+                    <div className="flex flex-col gap-1.5" dir="ltr">
                       <a
                         href={`mailto:${CONTACT_DATA.emailPrimary}`}
-                        className={`w-fit hover:underline ${theme.heading}`}
+                        className="w-fit font-medium text-zinc-950 hover:underline"
                       >
                         {CONTACT_DATA.emailPrimary}
                       </a>
                       <a
                         href={`mailto:${CONTACT_DATA.emailSecondary}`}
-                        className={`w-fit text-xs hover:underline ${theme.body}`}
+                        className="w-fit text-sm text-zinc-700 hover:underline"
                       >
                         {CONTACT_DATA.emailSecondary}
                       </a>
                     </div>
                   </div>
 
-                  <div className="py-4 space-y-1.5">
-                    <p className={`inline-flex items-center gap-2 text-xs ${theme.muted}`}>
-                      <Clock className="h-3.5 w-3.5 opacity-70" strokeWidth={1.6} />
+                  <div className="py-5 space-y-1.5">
+                    <p className="inline-flex items-center gap-2 text-sm text-zinc-600">
+                      <Clock className="h-4 w-4 text-zinc-600" strokeWidth={1.6} />
                       <span>{content.contactSection.hoursLabel}</span>
                     </p>
-                    <p className={theme.body}>
+                    <p className="text-[15px] text-zinc-800">
                       {content.contactSection.hoursValue}
                     </p>
                   </div>
@@ -661,7 +592,6 @@ export function MizanSite() {
               <div className="lg:col-span-7">
                 <MizanContactForm
                   content={content}
-                  tone={tone}
                   preselectedTopic={preselectedTopic}
                 />
               </div>
@@ -670,26 +600,28 @@ export function MizanSite() {
         </section>
       </main>
 
-      {/* QUIET, COMPLETELY UNOBSTRUCTED FOOTER */}
-      <footer className={`border-t py-10 ${theme.border} ${theme.bandBg}`}>
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-4 text-xs leading-6">
+      {/* CLEAN WHITE FOOTER */}
+      <footer className="border-t border-zinc-200 bg-[#FAFAFA] py-10">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-4 text-sm leading-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <IciLogoMark className={`h-7 w-7 ${theme.heading}`} />
+              <IciLogoMark className="h-8 w-8 text-zinc-950" />
               <div>
-                <p className={`font-medium ${theme.heading}`}>
+                <p className="font-semibold text-zinc-950">
                   {content.footer.copyright}
                 </p>
-                <p className={`text-[11px] ${theme.muted}`}>
+                <p className="text-xs text-zinc-600">
                   I.C.I — International Investment Consultant Lawyer
                 </p>
               </div>
             </div>
-            <p className={`text-[11px] ${theme.muted}`}>
+            <p className="text-xs font-medium text-zinc-600">
               {content.brand.location}
             </p>
           </div>
-          <p className={theme.muted}>{content.footer.disclaimer}</p>
+          <p className="text-xs leading-6 text-zinc-600">
+            {content.footer.disclaimer}
+          </p>
         </div>
       </footer>
 
@@ -697,7 +629,6 @@ export function MizanSite() {
         article={activeArticle}
         content={content}
         lang={lang}
-        tone={tone}
         onClose={() => setActiveArticle(null)}
         onRequestConsultation={handleRequestConsultation}
       />
