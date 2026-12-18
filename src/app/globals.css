@@ -1,10 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-playfair: var(--font-playfair), Georgia, serif;
-  --font-cormorant: var(--font-cormorant), Georgia, serif;
-  --font-inter: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-jakarta: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif-editorial: var(--font-playfair), Georgia, serif;
+  --font-sans-clean: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-persian: var(--font-vazirmatn), Tahoma, sans-serif;
 }
 
 html {
@@ -16,33 +15,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.55);
-}
-
-.font-classic-serif {
+.font-editorial {
   font-family: var(--font-playfair), Georgia, serif;
 }
 
-.font-editorial-serif {
-  font-family: var(--font-cormorant), Georgia, serif;
-}
-
-.font-clean-sans {
-  font-family: var(--font-inter), system-ui, sans-serif;
-}
-
-.font-modern-sans {
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+.font-persian {
+  font-family: var(--font-vazirmatn), Tahoma, sans-serif;
 }
